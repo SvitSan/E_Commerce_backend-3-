@@ -44,94 +44,63 @@
 
     <!-- Stats Cards -->
     <div class="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-        <!-- Total Users -->
-        <div class="group relative overflow-hidden rounded-2xl border border-white/10 bg-[#181c23] p-6 shadow-lg transition hover:border-cyan-400/30 hover:shadow-xl">
+        <!-- Total Customers -->
+        <div class="stat-card stat-card--indigo">
             <div class="relative z-10">
-                <div class="flex items-center justify-between">
-                    <div class="flex-1">
-                        <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Total Users</p>
-                        <p class="mt-3 text-3xl font-bold text-white">{{ number_format($stats['total_users'] ?? 0) }}</p>
-                        <div class="mt-2 flex items-center gap-1 text-xs text-emerald-400">
-                            <i class="fas fa-arrow-up"></i>
-                            <span class="font-semibold">+12%</span>
-                        </div>
-                    </div>
-                    <div class="flex h-14 w-14 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-2xl text-cyan-400 shadow-lg">
-                        <i class="fas fa-users"></i>
-                    </div>
+                <p class="text-xs font-semibold uppercase tracking-wider text-white/70">Total Customers</p>
+                <p class="mt-3 text-4xl font-black tracking-tight text-white">{{ number_format($stats['total_users'] ?? 0) }}</p>
+                <div class="mt-2 flex items-center gap-1 text-xs text-white/60">
+                    <i class="fas fa-user-group"></i>
+                    <span>Registered accounts</span>
                 </div>
-                <div class="mt-4 h-1 w-full overflow-hidden rounded-full bg-white/5">
-                    <div class="h-full w-3/4 rounded-full bg-gradient-to-r from-cyan-500 to-teal-500"></div>
-                </div>
+            </div>
+            <div class="relative z-10 mt-4 flex h-12 w-12 items-center justify-center rounded-xl bg-white/15 text-xl text-white">
+                <i class="fas fa-users"></i>
             </div>
         </div>
 
-        <!-- Revenue -->
-        <div class="group relative overflow-hidden rounded-2xl border border-white/10 bg-[#181c23] p-6 shadow-lg transition hover:border-emerald-400/30 hover:shadow-xl">
+        <!-- Total Categories -->
+        <div class="stat-card stat-card--violet">
             <div class="relative z-10">
-                <div class="flex items-center justify-between">
-                    <div class="flex-1">
-                        <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Revenue</p>
-                        <p class="mt-3 text-3xl font-bold text-white">${{ number_format($stats['total_revenue'] ?? 0, 0) }}</p>
-                        <div class="mt-2 flex items-center gap-1 text-xs text-emerald-400">
-                            <i class="fas fa-arrow-up"></i>
-                            <span class="font-semibold">+8.4%</span>
-                        </div>
-                    </div>
-                    <div class="flex h-14 w-14 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-2xl text-emerald-400 shadow-lg">
-                        <i class="fas fa-dollar-sign"></i>
-                    </div>
+                <p class="text-xs font-semibold uppercase tracking-wider text-white/70">Categories</p>
+                <p class="mt-3 text-4xl font-black tracking-tight text-white">{{ number_format($stats['total_categories'] ?? 0) }}</p>
+                <div class="mt-2 flex items-center gap-1 text-xs text-white/60">
+                    <i class="fas fa-tags"></i>
+                    <span>Product categories</span>
                 </div>
-                <div class="mt-4 h-1 w-full overflow-hidden rounded-full bg-white/5">
-                    <div class="h-full w-2/3 rounded-full bg-gradient-to-r from-emerald-500 to-teal-500"></div>
-                </div>
+            </div>
+            <div class="relative z-10 mt-4 flex h-12 w-12 items-center justify-center rounded-xl bg-white/15 text-xl text-white">
+                <i class="fas fa-tags"></i>
             </div>
         </div>
 
-        <!-- Active Orders -->
-        <div class="group relative overflow-hidden rounded-2xl border border-white/10 bg-[#181c23] p-6 shadow-lg transition hover:border-amber-400/30 hover:shadow-xl">
+        <!-- Total Products -->
+        <div class="stat-card stat-card--emerald">
             <div class="relative z-10">
-                <div class="flex items-center justify-between">
-                    <div class="flex-1">
-                        <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Active Orders</p>
-                        <p class="mt-3 text-3xl font-bold text-white">{{ number_format($stats['total_orders'] ?? 0) }}</p>
-                        <div class="mt-2 inline-flex items-center gap-1 rounded-full bg-emerald-500/10 px-2 py-0.5 text-xs font-semibold text-emerald-400 border border-emerald-500/20">
-                            <span class="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400"></span>
-                            LIVE
-                        </div>
-                    </div>
-                    <div class="flex h-14 w-14 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-2xl text-amber-400 shadow-lg">
-                        <i class="fas fa-shopping-cart"></i>
-                    </div>
+                <p class="text-xs font-semibold uppercase tracking-wider text-white/70">Products</p>
+                <p class="mt-3 text-4xl font-black tracking-tight text-white">{{ number_format($stats['total_products'] ?? 0) }}</p>
+                <div class="mt-2 flex items-center gap-1 text-xs text-white/60">
+                    <i class="fas fa-box"></i>
+                    <span>Inventory items</span>
                 </div>
-                <div class="mt-4 flex gap-1">
-                    <div class="h-1 flex-1 rounded-full bg-amber-400"></div>
-                    <div class="h-1 flex-1 rounded-full bg-amber-400"></div>
-                    <div class="h-1 flex-1 rounded-full bg-amber-400"></div>
-                    <div class="h-1 flex-1 rounded-full bg-white/10"></div>
-                </div>
+            </div>
+            <div class="relative z-10 mt-4 flex h-12 w-12 items-center justify-center rounded-xl bg-white/15 text-xl text-white">
+                <i class="fas fa-box"></i>
             </div>
         </div>
 
-        <!-- Conversion Rate -->
-        <div class="group relative overflow-hidden rounded-2xl border border-white/10 bg-[#181c23] p-6 shadow-lg transition hover:border-violet-400/30 hover:shadow-xl">
+        <!-- Total Revenue -->
+        <div class="stat-card stat-card--amber">
             <div class="relative z-10">
-                <div class="flex items-center justify-between">
-                    <div class="flex-1">
-                        <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Conv. Rate</p>
-                        <p class="mt-3 text-3xl font-bold text-white">4.8%</p>
-                        <div class="mt-2 flex items-center gap-1 text-xs text-rose-400">
-                            <i class="fas fa-arrow-down"></i>
-                            <span class="font-semibold">-0.2%</span>
-                        </div>
-                    </div>
-                    <div class="flex h-14 w-14 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-2xl text-violet-400 shadow-lg">
-                        <i class="fas fa-chart-line"></i>
-                    </div>
+                <p class="text-xs font-semibold uppercase tracking-wider text-white/70">Revenue</p>
+                <p class="mt-3 text-4xl font-black tracking-tight text-white">${{ number_format($stats['total_revenue'] ?? 0, 0) }}</p>
+                <div class="mt-2 flex items-center gap-1 text-xs text-white/60">
+                    <i class="fas fa-dollar-sign"></i>
+                    <span>Total earnings</span>
                 </div>
-                <div class="mt-4 h-1 w-full overflow-hidden rounded-full bg-white/5">
-                    <div class="h-full w-1/2 rounded-full bg-gradient-to-r from-violet-500 to-purple-500"></div>
-                </div>
+            </div>
+            <div class="relative z-10 mt-4 flex h-12 w-12 items-center justify-center rounded-xl bg-white/15 text-xl text-white">
+                <i class="fas fa-coin"></i>
             </div>
         </div>
     </div>

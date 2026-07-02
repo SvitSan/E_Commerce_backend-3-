@@ -14,16 +14,23 @@
     <div class="relative min-h-full overflow-hidden">
         <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_left,_rgba(34,211,238,0.12),_transparent_28%),radial-gradient(circle_at_top_right,_rgba(244,114,182,0.10),_transparent_22%),linear-gradient(180deg,_#030712_0%,_#0b1220_100%)]"></div>
 
-        <div class="relative grid min-h-screen lg:grid-cols-[1.05fr_0.95fr]">
+        <div class="relative grid min-h-screen lg:grid-cols-[1fr_1.25fr]">
+            <!-- Left Side - Visual Branding -->
             <section class="hidden p-8 lg:flex lg:flex-col lg:justify-center lg:p-10">
-                <div class="tech-hero flex h-full flex-col justify-between rounded-[2.5rem] p-10">
+                <div 
+                    class="relative flex h-full flex-col justify-between overflow-hidden rounded-[2.5rem] p-10"
+                    style="background-image: url('https://images.unsplash.com/photo-1556761175-5973dc0f32e7?q=80&w=1932&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'); background-size: cover; background-position: center;"
+                >
+                    <!-- Overlay -->
+                    <div class="absolute inset-0 bg-gradient-to-br from-[#0e7490]/80 via-[#6d28d9]/70 to-[#be185d]/80"></div>
+                    
                     <div class="relative z-10 mx-auto flex w-full max-w-xl flex-col gap-10">
                         <div class="flex items-center gap-3">
-                            <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/15 text-white shadow-lg shadow-cyan-500/20 backdrop-blur-md border border-white/10">
-                                <i class="fas fa-bolt text-xl"></i>
+                            <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/20 text-white shadow-lg backdrop-blur-md border border-white/20">
+                                <i class="fas fa-cube text-xl"></i>
                             </div>
                             <div>
-                                <span class="text-2xl font-bold tracking-tight text-white">TechStore</span>
+                                <span class="text-2xl font-bold tracking-tight text-white">E-Commerce</span>
                                 <p class="text-sm font-semibold uppercase tracking-[0.24em] text-white/70">Admin Panel</p>
                             </div>
                         </div>
@@ -59,17 +66,18 @@
                 </div>
             </section>
 
-            <section class="flex items-center justify-center px-6 py-10 sm:px-8 lg:px-12">
-                <div class="w-full max-w-md">
+            <!-- Right Side - Form -->
+            <section class="flex items-center justify-center px-6 py-10 sm:px-10 lg:px-16">
+                <div class="w-full max-w-lg">
                     <div class="mb-8 text-center lg:hidden">
                         <div class="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-cyan-400 to-violet-600 text-white shadow-lg shadow-cyan-500/20 border border-white/10">
-                            <i class="fas fa-bolt text-xl"></i>
+                            <i class="fas fa-cube text-xl"></i>
                         </div>
                         <h1 class="text-2xl font-bold tracking-tight text-white">TechStore</h1>
                         <p class="mt-1 text-sm font-semibold uppercase tracking-[0.24em] text-slate-400">Admin Panel</p>
                     </div>
 
-                    <div class="tech-panel px-6 py-8 sm:px-8 lg:px-10">
+                    <div class="tech-panel px-8 py-10 sm:px-10 lg:px-12">
                         @yield('content')
                     </div>
 
