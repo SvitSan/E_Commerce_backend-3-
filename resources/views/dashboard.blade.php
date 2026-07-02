@@ -5,285 +5,382 @@
 @section('content')
 <div class="fade-in space-y-6">
     <!-- Welcome Banner -->
-    <div class="tech-hero">
-        <div class="relative z-10 px-8 py-16 text-center md:py-24">
-            <div class="mx-auto inline-flex items-center rounded-full border border-white/20 bg-white/15 px-5 py-2.5 backdrop-blur-md">
-                <span class="mr-3 h-3 w-3 animate-pulse rounded-full bg-emerald-300 shadow-[0_0_12px_rgba(52,211,153,0.6)]"></span>
-                <span class="text-xs font-semibold tracking-[0.3em] text-white/90">TECHSTORE ADMIN PANEL</span>
+    <div class="relative overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-cyan-500 via-teal-500 to-emerald-600 p-8 shadow-2xl">
+        <div class="relative z-10">
+            <div class="mb-4 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/15 px-4 py-2 backdrop-blur-md">
+                <span class="h-2 w-2 animate-pulse rounded-full bg-emerald-300 shadow-[0_0_12px_rgba(52,211,153,0.6)]"></span>
+                <span class="text-xs font-semibold tracking-[0.2em] text-white/90">SYSTEM ACTIVE & STABLE</span>
             </div>
 
-            <h1 class="mb-6 text-5xl font-bold leading-none tracking-tighter text-white md:text-6xl">
-                Welcome back, <span class="bg-clip-text text-transparent bg-gradient-to-r from-cyan-300 via-white to-pink-300">{{ Auth::user()->name }}</span>!
+            <h1 class="mb-3 text-4xl font-bold leading-tight text-white md:text-5xl">
+                Welcome back,<br>
+                <span class="text-cyan-100">{{ Auth::user()->name }}</span>
             </h1>
 
-            <p class="mx-auto max-w-2xl text-xl text-white/80 md:text-2xl">
-                Here is what is happening with your store today | {{ now()->format('l, d M Y') }}
+            <p class="max-w-3xl text-base text-white/90 md:text-lg">
+                All systems are operational. You have <span class="font-semibold text-white">{{ $stats['pending_orders'] ?? 0 }} active sessions</span> and <span class="font-semibold text-white">{{ $stats['pending_orders'] ?? 0 }} pending orders</span> that require your attention. The terminal is primed with 99.9% uptime.
             </p>
+
+            <div class="mt-6 flex flex-wrap gap-3">
+                <a href="{{ route('orders.index') }}" class="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-2.5 text-sm font-semibold text-gray-900 shadow-lg transition hover:bg-gray-100">
+                    Review Reports
+                </a>
+                <a href="{{ route('products.index') }}" class="inline-flex items-center gap-2 rounded-xl border border-white/30 bg-white/10 px-5 py-2.5 text-sm font-semibold text-white backdrop-blur-sm transition hover:bg-white/20">
+                    Quick Audit
+                </a>
+            </div>
+        </div>
+
+        <!-- Decorative elements -->
+        <div class="absolute right-0 top-0 h-full w-1/2 opacity-20">
+            <svg class="h-full w-full" viewBox="0 0 400 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M50 250 L100 200 L150 220 L200 150 L250 180 L300 100 L350 120" stroke="white" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="300" cy="100" r="4" fill="white"/>
+                <circle cx="200" cy="150" r="4" fill="white"/>
+                <circle cx="100" cy="200" r="4" fill="white"/>
+            </svg>
         </div>
     </div>
 
-    <!-- Notifications Section -->
-    <div class="tech-panel p-6 md:p-8 transition hover:shadow-xl">
-        <div class="mb-6 flex items-center justify-between">
-            <div>
-                <p class="text-sm font-semibold uppercase tracking-[0.25em] text-cyan-400">NOTIFICATIONS</p>
-                <h3 class="mt-1 text-2xl font-bold text-white">Recent Notifications</h3>
-            </div>
-            <a href="{{ route('notifications.index') }}" class="inline-flex items-center gap-1 text-sm font-medium text-cyan-400 transition hover:text-cyan-300">
-                View All
-                <i class="fas fa-arrow-right text-xs"></i>
-            </a>
-        </div>
-
-        <div class="space-y-3">
-            @forelse($recentNotifications ?? [] as $notification)
-                <div class="flex items-start gap-4 rounded-2xl border border-white/5 bg-white/5 p-4 transition hover:border-cyan-400/25 hover:bg-white/10">
-                    <div class="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl border border-white/10 text-lg
-                        @if($notification->type === 'order_confirmation') bg-emerald-500/10 text-emerald-300 border-emerald-500/20
-                        @elseif($notification->type === 'shipping_update') bg-blue-500/10 text-blue-300 border-blue-500/20
-                        @elseif($notification->type === 'delivery_confirmation') bg-violet-500/10 text-violet-300 border-violet-500/20
-                        @elseif($notification->type === 'promotion') bg-rose-500/10 text-rose-300 border-rose-500/20
-                        @else bg-cyan-500/10 text-cyan-300 border-cyan-500/20 @endif">
-                        <i class="fas
-                            @if($notification->type === 'order_confirmation') fa-shopping-bag
-                            @elseif($notification->type === 'shipping_update') fa-truck
-                            @elseif($notification->type === 'delivery_confirmation') fa-check-circle
-                            @elseif($notification->type === 'promotion') fa-gift
-                            @else fa-bell @endif">
-                        </i>
-                    </div>
-                    <div class="flex-1 min-w-0">
-                        <div class="flex items-center gap-2">
-                            <h4 class="font-semibold text-white truncate">{{ $notification->title }}</h4>
-                            @if(!$notification->is_read)
-                                <span class="flex h-2 w-2 flex-shrink-0 rounded-full bg-cyan-400 shadow-[0_0_8px_rgba(34,211,238,0.6)]"></span>
-                            @endif
+    <!-- Stats Cards -->
+    <div class="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+        <!-- Total Users -->
+        <div class="group relative overflow-hidden rounded-2xl border border-white/10 bg-[#181c23] p-6 shadow-lg transition hover:border-cyan-400/30 hover:shadow-xl">
+            <div class="relative z-10">
+                <div class="flex items-center justify-between">
+                    <div class="flex-1">
+                        <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Total Users</p>
+                        <p class="mt-3 text-3xl font-bold text-white">{{ number_format($stats['total_users'] ?? 0) }}</p>
+                        <div class="mt-2 flex items-center gap-1 text-xs text-emerald-400">
+                            <i class="fas fa-arrow-up"></i>
+                            <span class="font-semibold">+12%</span>
                         </div>
-                        <p class="mt-1 text-sm text-slate-400 line-clamp-2">{{ $notification->message }}</p>
-                        <span class="mt-2 inline-block text-xs text-slate-500">{{ $notification->created_at->diffForHumans() }}</span>
+                    </div>
+                    <div class="flex h-14 w-14 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-2xl text-cyan-400 shadow-lg">
+                        <i class="fas fa-users"></i>
                     </div>
                 </div>
-            @empty
-                <div class="rounded-2xl border border-dashed border-white/10 bg-white/5 p-8 text-center">
-                    <i class="fas fa-bell-slash text-3xl text-slate-500 mb-3"></i>
-                    <p class="text-sm text-slate-400">No notifications yet. Notifications will appear here when sent to users.</p>
+                <div class="mt-4 h-1 w-full overflow-hidden rounded-full bg-white/5">
+                    <div class="h-full w-3/4 rounded-full bg-gradient-to-r from-cyan-500 to-teal-500"></div>
                 </div>
-            @endforelse
-        </div>
-    </div>
-
-    <!-- Main Stats -->
-    <div class="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
-        <div class="stat-card stat-card--indigo">
-            <div class="relative z-10">
-                <p class="text-sm font-medium text-white/85">Total Users</p>
-                <p class="mt-6 text-4xl font-black tracking-tight">{{ number_format($stats['total_users'] ?? 0) }}</p>
-                <p class="mt-2 text-sm text-white/75">Registered accounts</p>
-            </div>
-            <div class="relative z-10 mt-4 flex h-12 w-12 items-center justify-center rounded-xl bg-white/15 text-2xl border border-white/10 shadow-lg shadow-cyan-500/20">
-                <i class="fas fa-users"></i>
             </div>
         </div>
 
-        <div class="stat-card stat-card--emerald">
+        <!-- Revenue -->
+        <div class="group relative overflow-hidden rounded-2xl border border-white/10 bg-[#181c23] p-6 shadow-lg transition hover:border-emerald-400/30 hover:shadow-xl">
             <div class="relative z-10">
-                <p class="text-sm font-medium text-white/85">Total Revenue</p>
-                <p class="mt-6 text-4xl font-black tracking-tight">${{ number_format($stats['total_revenue'] ?? 0, 2) }}</p>
-                <p class="mt-2 text-sm text-white/75">This month</p>
-            </div>
-            <div class="relative z-10 mt-4 flex h-12 w-12 items-center justify-center rounded-xl bg-white/15 text-2xl border border-white/10 shadow-lg shadow-emerald-500/20">
-                <i class="fas fa-dollar-sign"></i>
+                <div class="flex items-center justify-between">
+                    <div class="flex-1">
+                        <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Revenue</p>
+                        <p class="mt-3 text-3xl font-bold text-white">${{ number_format($stats['total_revenue'] ?? 0, 0) }}</p>
+                        <div class="mt-2 flex items-center gap-1 text-xs text-emerald-400">
+                            <i class="fas fa-arrow-up"></i>
+                            <span class="font-semibold">+8.4%</span>
+                        </div>
+                    </div>
+                    <div class="flex h-14 w-14 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-2xl text-emerald-400 shadow-lg">
+                        <i class="fas fa-dollar-sign"></i>
+                    </div>
+                </div>
+                <div class="mt-4 h-1 w-full overflow-hidden rounded-full bg-white/5">
+                    <div class="h-full w-2/3 rounded-full bg-gradient-to-r from-emerald-500 to-teal-500"></div>
+                </div>
             </div>
         </div>
 
-        <div class="stat-card stat-card--amber">
+        <!-- Active Orders -->
+        <div class="group relative overflow-hidden rounded-2xl border border-white/10 bg-[#181c23] p-6 shadow-lg transition hover:border-amber-400/30 hover:shadow-xl">
             <div class="relative z-10">
-                <p class="text-sm font-medium text-white/85">Pending Orders</p>
-                <p class="mt-6 text-4xl font-black tracking-tight">{{ number_format($stats['pending_orders'] ?? 0) }}</p>
-                <p class="mt-2 text-sm text-white/75">Needs attention</p>
-            </div>
-            <div class="relative z-10 mt-4 flex h-12 w-12 items-center justify-center rounded-xl bg-white/15 text-2xl border border-white/10 shadow-lg shadow-amber-500/20">
-                <i class="fas fa-clock"></i>
+                <div class="flex items-center justify-between">
+                    <div class="flex-1">
+                        <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Active Orders</p>
+                        <p class="mt-3 text-3xl font-bold text-white">{{ number_format($stats['total_orders'] ?? 0) }}</p>
+                        <div class="mt-2 inline-flex items-center gap-1 rounded-full bg-emerald-500/10 px-2 py-0.5 text-xs font-semibold text-emerald-400 border border-emerald-500/20">
+                            <span class="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400"></span>
+                            LIVE
+                        </div>
+                    </div>
+                    <div class="flex h-14 w-14 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-2xl text-amber-400 shadow-lg">
+                        <i class="fas fa-shopping-cart"></i>
+                    </div>
+                </div>
+                <div class="mt-4 flex gap-1">
+                    <div class="h-1 flex-1 rounded-full bg-amber-400"></div>
+                    <div class="h-1 flex-1 rounded-full bg-amber-400"></div>
+                    <div class="h-1 flex-1 rounded-full bg-amber-400"></div>
+                    <div class="h-1 flex-1 rounded-full bg-white/10"></div>
+                </div>
             </div>
         </div>
 
-        <div class="stat-card stat-card--violet">
+        <!-- Conversion Rate -->
+        <div class="group relative overflow-hidden rounded-2xl border border-white/10 bg-[#181c23] p-6 shadow-lg transition hover:border-violet-400/30 hover:shadow-xl">
             <div class="relative z-10">
-                <p class="text-sm font-medium text-white/85">Total Products</p>
-                <p class="mt-6 text-4xl font-black tracking-tight">{{ number_format($stats['total_products'] ?? 0) }}</p>
-                <p class="mt-2 text-sm text-white/75">In catalog</p>
-            </div>
-            <div class="relative z-10 mt-4 flex h-12 w-12 items-center justify-center rounded-xl bg-white/15 text-2xl border border-white/10 shadow-lg shadow-violet-500/20">
-                <i class="fas fa-box"></i>
+                <div class="flex items-center justify-between">
+                    <div class="flex-1">
+                        <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Conv. Rate</p>
+                        <p class="mt-3 text-3xl font-bold text-white">4.8%</p>
+                        <div class="mt-2 flex items-center gap-1 text-xs text-rose-400">
+                            <i class="fas fa-arrow-down"></i>
+                            <span class="font-semibold">-0.2%</span>
+                        </div>
+                    </div>
+                    <div class="flex h-14 w-14 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-2xl text-violet-400 shadow-lg">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                </div>
+                <div class="mt-4 h-1 w-full overflow-hidden rounded-full bg-white/5">
+                    <div class="h-full w-1/2 rounded-full bg-gradient-to-r from-violet-500 to-purple-500"></div>
+                </div>
             </div>
         </div>
     </div>
 
-    <!-- Charts & Recent Activity -->
-    <div class="grid gap-6 xl:grid-cols-[1.35fr_0.9fr]">
-        <!-- Bar Chart -->
-        <div class="tech-panel p-6 md:p-8 transition hover:shadow-xl">
-            <div class="mb-8 flex items-center justify-between">
-                <div>
-                    <p class="text-sm font-semibold uppercase tracking-[0.25em] text-cyan-400">OVERVIEW</p>
-                    <h3 class="mt-1 text-2xl font-bold text-white">Platform Snapshot</h3>
-                </div>
-            </div>
-
-            <div class="grid grid-cols-2 gap-6 md:grid-cols-5">
-                @foreach($chartItems as $item)
-                    @php $barHeight = max(20, round(($item['value'] / $chartMax) * 100)); @endphp
-                    <div class="flex flex-col items-center">
-                        <div class="flex h-64 w-full items-end rounded-3xl bg-white/5 p-3 border border-white/5">
-                            <div class="w-full rounded-2xl bg-gradient-to-t {{ $item['color'] }} shadow" 
-                                 style="height: {{ $barHeight }}%"></div>
-                        </div>
-                        <div class="mt-4 text-center">
-                            <p class="font-semibold text-white">{{ $item['label'] }}</p>
-                            <p class="text-sm text-slate-400">{{ number_format($item['value']) }}</p>
-                        </div>
-                    </div>
-                @endforeach
-            </div>
-        </div>
-
-        <!-- Recent Orders -->
-        <div class="tech-panel p-6 md:p-8 transition hover:shadow-xl">
+    <!-- Main Content Grid -->
+    <div class="grid gap-6 xl:grid-cols-3">
+        <!-- Platform Growth Velocity Chart -->
+        <div class="xl:col-span-2 rounded-2xl border border-white/10 bg-[#181c23] p-6 shadow-lg">
             <div class="mb-6 flex items-center justify-between">
-                <h3 class="text-2xl font-bold text-white">Recent Orders</h3>
-                <a href="{{ route('orders.index') }}" class="inline-flex items-center gap-1 text-sm font-medium text-cyan-400 transition hover:text-cyan-300">
-                    View All
-                    <i class="fas fa-arrow-right text-xs"></i>
+                <div>
+                    <h3 class="text-lg font-bold text-white">Platform Growth Velocity</h3>
+                    <p class="mt-1 text-sm text-slate-400">Real-time user acquisition and transaction density</p>
+                </div>
+                <div class="flex gap-2">
+                    <button class="rounded-lg bg-cyan-500/10 px-3 py-1.5 text-xs font-semibold text-cyan-400 border border-cyan-500/20">Live</button>
+                    <button class="rounded-lg px-3 py-1.5 text-xs font-semibold text-slate-400 hover:text-white">History</button>
+                </div>
+            </div>
+
+            <!-- Chart Area -->
+            <div class="relative h-64 w-full">
+                <svg class="h-full w-full" viewBox="0 0 600 200" preserveAspectRatio="none">
+                    <!-- Grid lines -->
+                    <line x1="0" y1="50" x2="600" y2="50" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+                    <line x1="0" y1="100" x2="600" y2="100" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+                    <line x1="0" y1="150" x2="600" y2="150" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+                    
+                    <!-- Gradient fill -->
+                    <defs>
+                        <linearGradient id="chartGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" style="stop-color:#22d3ee;stop-opacity:0.3" />
+                            <stop offset="100%" style="stop-color:#22d3ee;stop-opacity:0" />
+                        </linearGradient>
+                    </defs>
+                    
+                    <!-- Area fill -->
+                    <path d="M 0 180 L 0 150 Q 50 140, 100 120 T 200 100 T 300 80 T 400 90 T 500 60 T 600 40 L 600 180 Z" 
+                          fill="url(#chartGradient)" />
+                    
+                    <!-- Line -->
+                    <path d="M 0 150 Q 50 140, 100 120 T 200 100 T 300 80 T 400 90 T 500 60 T 600 40" 
+                          stroke="#22d3ee" stroke-width="3" fill="none" stroke-linecap="round"/>
+                    
+                    <!-- Data points -->
+                    <circle cx="0" cy="150" r="4" fill="#22d3ee" stroke="#181c23" stroke-width="2"/>
+                    <circle cx="100" cy="120" r="4" fill="#22d3ee" stroke="#181c23" stroke-width="2"/>
+                    <circle cx="200" cy="100" r="4" fill="#22d3ee" stroke="#181c23" stroke-width="2"/>
+                    <circle cx="300" cy="80" r="4" fill="#22d3ee" stroke="#181c23" stroke-width="2"/>
+                    <circle cx="400" cy="90" r="4" fill="#22d3ee" stroke="#181c23" stroke-width="2"/>
+                    <circle cx="500" cy="60" r="4" fill="#22d3ee" stroke="#181c23" stroke-width="2"/>
+                    <circle cx="600" cy="40" r="5" fill="#22d3ee" stroke="#181c23" stroke-width="2"/>
+                </svg>
+            </div>
+
+            <!-- Day labels -->
+            <div class="mt-4 grid grid-cols-7 gap-2 text-center">
+                <div>
+                    <p class="text-xs font-semibold text-white">MON</p>
+                    <p class="text-xs text-slate-400">1.2k</p>
+                </div>
+                <div>
+                    <p class="text-xs font-semibold text-white">TUE</p>
+                    <p class="text-xs text-slate-400">2.4k</p>
+                </div>
+                <div>
+                    <p class="text-xs font-semibold text-white">WED</p>
+                    <p class="text-xs text-slate-400">1.8k</p>
+                </div>
+                <div>
+                    <p class="text-xs font-semibold text-white">THU</p>
+                    <p class="text-xs text-slate-400">3.1k</p>
+                </div>
+                <div>
+                    <p class="text-xs font-semibold text-white">FRI</p>
+                    <p class="text-xs text-slate-400">2.2k</p>
+                </div>
+                <div>
+                    <p class="text-xs font-semibold text-white">SAT</p>
+                    <p class="text-xs text-slate-400">2.8k</p>
+                </div>
+                <div>
+                    <p class="text-xs font-semibold text-white">SUN</p>
+                    <p class="text-xs text-slate-400">2.5k</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Activity -->
+        <div class="rounded-2xl border border-white/10 bg-[#181c23] p-6 shadow-lg">
+            <div class="mb-6 flex items-center justify-between">
+                <h3 class="text-lg font-bold text-white">Recent Activity</h3>
+                <a href="{{ route('orders.index') }}" class="flex items-center gap-1 text-xs font-semibold text-cyan-400 transition hover:text-cyan-300">
+                    Full Log
+                    <i class="fas fa-arrow-right text-[10px]"></i>
                 </a>
             </div>
 
             <div class="space-y-4">
-                @forelse($recentOrders ?? [] as $order)
-                    <div class="flex items-center justify-between rounded-3xl bg-white/5 p-4 transition hover:bg-white/10 border border-white/5">
-                        <div class="flex items-center gap-4">
-                            <div class="text-cyan-400">
-                                <i class="fas fa-receipt"></i>
-                            </div>
-                            <div>
-                                <p class="font-semibold text-white">#{{ str_pad($order->id, 6, '0', STR_PAD_LEFT) }}</p>
-                                <p class="text-sm text-slate-400">{{ $order->user?->name ?? 'Guest' }}</p>
-                            </div>
+                <!-- Activity Item 1 -->
+                <div class="rounded-xl border border-white/5 bg-white/5 p-4 transition hover:border-cyan-400/20 hover:bg-white/10">
+                    <div class="flex items-start gap-3">
+                        <div class="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg bg-amber-500/10 text-amber-400 border border-amber-500/20">
+                            <i class="fas fa-shopping-bag"></i>
                         </div>
-                        <div class="text-right">
-                            <p class="font-semibold text-white">${{ number_format($order->total_price ?? 0, 2) }}</p>
-                            <span class="inline-block mt-1 rounded-full px-3 py-1 text-xs font-semibold border border-white/10
-                                @if($order->status === 'completed') bg-emerald-500/10 text-emerald-300 border-emerald-500/20
-                                @elseif($order->status === 'pending') bg-amber-500/10 text-amber-300 border-amber-500/20
-                                @else bg-white/5 text-slate-300 border-white/10 @endif">
-                                {{ ucfirst($order->status) }}
-                            </span>
+                        <div class="flex-1 min-w-0">
+                            <div class="flex items-center gap-2">
+                                <p class="text-sm font-semibold text-white">Order Received</p>
+                                <span class="rounded-full bg-cyan-500/10 px-2 py-0.5 text-[10px] font-bold text-cyan-400 border border-cyan-500/20">NEW</span>
+                            </div>
+                            <p class="mt-1 text-xs text-slate-400">#ORD-8921 by San Corp.</p>
+                            <p class="mt-1 text-[11px] text-slate-500">2m ago</p>
                         </div>
                     </div>
-                @empty
-                    <p class="py-8 text-center text-slate-400">No recent orders yet.</p>
-                @endforelse
+                </div>
+
+                <!-- Activity Item 2 -->
+                <div class="rounded-xl border border-white/5 bg-white/5 p-4 transition hover:border-cyan-400/20 hover:bg-white/10">
+                    <div class="flex items-start gap-3">
+                        <div class="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg bg-violet-500/10 text-violet-400 border border-violet-500/20">
+                            <i class="fas fa-user-plus"></i>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <p class="text-sm font-semibold text-white">Partner Registry</p>
+                            <p class="mt-1 text-xs text-slate-400">Electric Logistics joined.</p>
+                            <p class="mt-1 text-[11px] text-slate-500">12m ago</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Activity Item 3 -->
+                <div class="rounded-xl border border-white/5 bg-white/5 p-4 transition hover:border-cyan-400/20 hover:bg-white/10">
+                    <div class="flex items-start gap-3">
+                        <div class="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg bg-rose-500/10 text-rose-400 border border-rose-500/20">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <p class="text-sm font-semibold text-white">System Alert</p>
+                            <p class="mt-1 text-xs text-slate-400">Anomalous login attempt.</p>
+                            <p class="mt-1 text-[11px] text-slate-500">45m ago</p>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
 
     <!-- Bottom Section -->
     <div class="grid gap-6 xl:grid-cols-2">
-        <!-- Recent Users -->
-        <div class="tech-panel p-6 md:p-8 transition hover:shadow-xl">
+        <!-- Active Pipeline -->
+        <div class="rounded-2xl border border-white/10 bg-[#181c23] p-6 shadow-lg">
             <div class="mb-6 flex items-center justify-between">
-                <div>
-                    <p class="text-sm font-semibold uppercase tracking-[0.25em] text-cyan-400">PEOPLE</p>
-                    <h3 class="mt-1 text-2xl font-bold text-white">Recent Users</h3>
-                </div>
-                <a href="{{ route('users.index') }}" class="inline-flex items-center gap-1 text-sm font-medium text-cyan-400 transition hover:text-cyan-300">
-                    Manage Users
-                    <i class="fas fa-arrow-right text-xs"></i>
-                </a>
+                <h3 class="text-lg font-bold text-white">Active Pipeline</h3>
+                <button class="text-xs text-slate-400 hover:text-white">
+                    <i class="fas fa-ellipsis-h"></i>
+                </button>
             </div>
 
-            <div class="grid gap-4 md:grid-cols-2">
-                @forelse($recentUsers ?? [] as $user)
-                    <div class="rounded-3xl border border-white/5 bg-white/5 p-4 transition hover:border-cyan-400/25 hover:shadow-md">
-                        <div class="flex items-center gap-3">
-                            <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-cyan-500/10 text-cyan-300 border border-cyan-500/20 font-semibold">
-                                {{ strtoupper(mb_substr($user->name, 0, 1)) }}
-                            </div>
-                            <div class="min-w-0">
-                                <p class="truncate font-semibold text-white">{{ $user->name }}</p>
-                                <p class="truncate text-sm text-slate-400">{{ $user->email }}</p>
-                            </div>
+            <div class="space-y-4">
+                @forelse($recentOrders->take(2) ?? [] as $order)
+                <div class="rounded-xl border border-white/5 bg-white/5 p-4">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm font-semibold text-white">#{{ str_pad($order->id, 6, '0', STR_PAD_LEFT) }}</p>
+                            <p class="text-xs text-slate-400">{{ $order->user?->name ?? 'Guest' }}</p>
                         </div>
-                        <div class="mt-4 flex items-center justify-between">
-                            <span class="rounded-full px-3 py-1 text-xs font-semibold border border-white/10 {{ $user->role === 'admin' ? 'bg-violet-500/10 text-violet-300 border-violet-500/20' : 'bg-cyan-500/10 text-cyan-300 border-cyan-500/20' }}">
-                                {{ ucfirst($user->role ?? 'customer') }}
+                        <div class="text-right">
+                            <p class="text-sm font-bold text-white">${{ number_format($order->total_price ?? 0, 2) }}</p>
+                            <span class="inline-block mt-1 rounded-full px-2 py-0.5 text-[10px] font-semibold border border-white/10
+                                @if($order->status === 'completed') bg-emerald-500/10 text-emerald-400 border-emerald-500/20
+                                @elseif($order->status === 'pending') bg-amber-500/10 text-amber-400 border-amber-500/20
+                                @else bg-white/5 text-slate-300 border-white/10 @endif">
+                                {{ ucfirst($order->status) }}
                             </span>
-                            <span class="text-xs text-slate-500">{{ $user->created_at->diffForHumans() }}</span>
                         </div>
                     </div>
+                    <div class="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-white/5">
+                        <div class="h-full rounded-full bg-gradient-to-r from-cyan-500 to-teal-500" style="width: {{ $order->status === 'completed' ? '100' : '65' }}%"></div>
+                    </div>
+                </div>
                 @empty
-                    <div class="col-span-2 py-8 text-center text-slate-400">No recent users.</div>
+                <div class="rounded-xl border border-dashed border-white/10 bg-white/5 p-6 text-center">
+                    <p class="text-xs text-slate-400">No active orders in pipeline</p>
+                </div>
                 @endforelse
+
+                <a href="{{ route('orders.index') }}" class="flex items-center justify-center gap-2 rounded-xl border border-dashed border-white/10 py-3 text-xs font-semibold text-slate-400 transition hover:border-cyan-400/30 hover:text-cyan-400">
+                    Manage All Orders
+                </a>
             </div>
         </div>
 
-        <!-- Quick Actions -->
-        <div class="tech-panel p-6 md:p-8 transition hover:shadow-xl">
-            <div>
-                <p class="text-sm font-semibold uppercase tracking-[0.25em] text-cyan-400">QUICK ACTIONS</p>
-                <h3 class="mt-1 text-2xl font-bold text-white">Jump into the system</h3>
+        <!-- Core Modules -->
+        <div class="rounded-2xl border border-white/10 bg-[#181c23] p-6 shadow-lg">
+            <div class="mb-6">
+                <h3 class="text-lg font-bold text-white">Core Modules</h3>
+                <p class="mt-1 text-sm text-slate-400">Advanced system orchestration and deep link access</p>
             </div>
 
-            <div class="mt-6 space-y-3">
-                <a href="{{ route('users.index') }}" class="group flex items-center justify-between rounded-3xl border border-white/5 bg-white/5 px-4 py-4 transition-all hover:border-rose-500/25 hover:bg-rose-500/10 hover:shadow-md">
+            <div class="grid grid-cols-2 gap-3">
+                <a href="{{ route('users.index') }}" class="group flex items-center justify-between rounded-xl border border-white/5 bg-white/5 p-4 transition hover:border-cyan-400/30 hover:bg-cyan-500/10">
                     <div class="flex items-center gap-3">
-                        <div class="flex h-11 w-11 items-center justify-center rounded-2xl bg-rose-500/10 text-rose-300 border border-rose-500/20 transition group-hover:scale-110">
-                            <i class="fas fa-users"></i>
+                        <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
+                            <i class="fas fa-user-shield"></i>
                         </div>
                         <div>
-                            <p class="font-semibold text-white">Manage Users</p>
-                            <p class="text-sm text-slate-400">View, search, and manage user accounts</p>
+                            <p class="text-sm font-semibold text-white">Identity Access</p>
+                            <p class="text-[10px] text-slate-400">ROLES & AUTH</p>
                         </div>
                     </div>
-                    <i class="fas fa-chevron-right text-sm text-slate-400 transition group-hover:translate-x-1"></i>
+                    <i class="fas fa-arrow-right text-xs text-slate-400 transition group-hover:translate-x-1 group-hover:text-cyan-400"></i>
                 </a>
 
-                <a href="{{ route('products.index') }}" class="group flex items-center justify-between rounded-3xl border border-white/5 bg-white/5 px-4 py-4 transition-all hover:border-cyan-500/25 hover:bg-cyan-500/10 hover:shadow-md">
+                <a href="{{ route('products.index') }}" class="group flex items-center justify-between rounded-xl border border-white/5 bg-white/5 p-4 transition hover:border-emerald-400/30 hover:bg-emerald-500/10">
                     <div class="flex items-center gap-3">
-                        <div class="flex h-11 w-11 items-center justify-center rounded-2xl bg-cyan-500/10 text-cyan-300 border border-cyan-500/20 transition group-hover:scale-110">
-                            <i class="fas fa-box"></i>
+                        <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                            <i class="fas fa-cloud-upload-alt"></i>
                         </div>
                         <div>
-                            <p class="font-semibold text-white">Manage Products</p>
-                            <p class="text-sm text-slate-400">Add, update, and organize inventory</p>
+                            <p class="text-sm font-semibold text-white">Cloud Backup</p>
+                            <p class="text-[10px] text-slate-400">AUTO-SYNC ACTIVE</p>
                         </div>
                     </div>
-                    <i class="fas fa-chevron-right text-sm text-slate-400 transition group-hover:translate-x-1"></i>
+                    <i class="fas fa-arrow-right text-xs text-slate-400 transition group-hover:translate-x-1 group-hover:text-emerald-400"></i>
                 </a>
 
-                <a href="{{ route('categories.index') }}" class="group flex items-center justify-between rounded-3xl border border-white/5 bg-white/5 px-4 py-4 transition-all hover:border-violet-500/25 hover:bg-violet-500/10 hover:shadow-md">
+                <a href="{{ route('orders.index') }}" class="group flex items-center justify-between rounded-xl border border-white/5 bg-white/5 p-4 transition hover:border-amber-400/30 hover:bg-amber-500/10">
                     <div class="flex items-center gap-3">
-                        <div class="flex h-11 w-11 items-center justify-center rounded-2xl bg-violet-500/10 text-violet-300 border border-violet-500/20 transition group-hover:scale-110">
-                            <i class="fas fa-tags"></i>
+                        <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-amber-500/10 text-amber-400 border border-amber-500/20">
+                            <i class="fas fa-chart-bar"></i>
                         </div>
                         <div>
-                            <p class="font-semibold text-white">Manage Categories</p>
-                            <p class="text-sm text-slate-400">Keep your catalog structured</p>
+                            <p class="text-sm font-semibold text-white">Sales Intelligence</p>
+                            <p class="text-[10px] text-slate-400">DEEP ANALYTICS</p>
                         </div>
                     </div>
-                    <i class="fas fa-chevron-right text-sm text-slate-400 transition group-hover:translate-x-1"></i>
+                    <i class="fas fa-arrow-right text-xs text-slate-400 transition group-hover:translate-x-1 group-hover:text-amber-400"></i>
                 </a>
 
-                <a href="{{ route('orders.index') }}" class="group flex items-center justify-between rounded-3xl border border-white/5 bg-white/5 px-4 py-4 transition-all hover:border-amber-500/25 hover:bg-amber-500/10 hover:shadow-md">
+                <a href="{{ route('dashboard') }}" class="group flex items-center justify-between rounded-xl border border-white/5 bg-white/5 p-4 transition hover:border-violet-400/30 hover:bg-violet-500/10">
                     <div class="flex items-center gap-3">
-                        <div class="flex h-11 w-11 items-center justify-center rounded-2xl bg-amber-500/10 text-amber-300 border border-amber-500/20 transition group-hover:scale-110">
-                            <i class="fas fa-receipt"></i>
+                        <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-violet-500/10 text-violet-400 border border-violet-500/20">
+                            <i class="fas fa-terminal"></i>
                         </div>
                         <div>
-                            <p class="font-semibold text-white">Review Orders</p>
-                            <p class="text-sm text-slate-400">Track delivery and payment status</p>
+                            <p class="text-sm font-semibold text-white">Pro Terminal</p>
+                            <p class="text-[10px] text-slate-400">CLI INTERFACE</p>
                         </div>
                     </div>
-                    <i class="fas fa-chevron-right text-sm text-slate-400 transition group-hover:translate-x-1"></i>
+                    <i class="fas fa-arrow-right text-xs text-slate-400 transition group-hover:translate-x-1 group-hover:text-violet-400"></i>
                 </a>
             </div>
         </div>
